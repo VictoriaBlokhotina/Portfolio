@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Портфолио — Виктория Блохотина</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --lilac:#9c89b8;
+  --lilac-dark:#7c6ba8;
+  --peach:#f4acb7;
+  --peach-dark:#e8919e;
+  --coral:#ff9a8b;
+  --bg:#fff8f5;
+  --dark:#5a4a7a;
+  --white:#ffffff;
+  --card-shadow:0 4px 20px rgba(90,74,122,.1);
+  --hover-shadow:0 12px 35px rgba(90,74,122,.2);
+  --r:18px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  min-height:100vh;
+}
+
+/* ── Header ── */
+header{
+  background:linear-gradient(135deg,var(--lilac),var(--peach));
+  text-align:center;
+  padding:60px 20px 50px;
+  color:#fff;
+  border-radius:0 0 var(--r) var(--r);
+  margin:0 16px 28px;
+  box-shadow:var(--hover-shadow);
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 72% 18%,rgba(255,255,255,.18),transparent 55%);
+  pointer-events:none;
+}
+.avatar{
+  width:220px;height:220px;
+  border-radius:50%;object-fit:cover;
+  border:7px solid rgba(255,255,255,.35);
+  box-shadow:0 16px 40px rgba(0,0,0,.22);
+  margin-bottom:22px;
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.avatar:hover{transform:scale(1.07)}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:10px}
+header p{font-size:1.05rem;opacity:.92;line-height:1.7}
+
+/* ── Nav ── */
+nav{
+  position:sticky;top:14px;z-index:100;
+  max-width:1100px;margin:0 auto 20px;
+  padding:0 16px;
+}
+nav ul{
+  list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  background:#fff;border-radius:var(--r);padding:14px;
+  box-shadow:var(--card-shadow);
+}
+nav li{flex:1;min-width:150px}
+nav a{
+  display:block;text-align:center;text-decoration:none;
+  font-weight:700;font-size:.97rem;letter-spacing:.3px;
+  color:var(--dark);
+  background:var(--bg);
+  padding:16px 12px;
+  border-radius:calc(var(--r) - 4px);
+  border:2px solid transparent;
+  box-shadow:var(--card-shadow);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+nav a:hover{
+  background:linear-gradient(135deg,var(--lilac),var(--lilac-dark));
+  color:#fff;transform:translateY(-4px);
+  box-shadow:var(--hover-shadow);
+}
+nav a.active{
+  background:linear-gradient(135deg,var(--lilac),var(--lilac-dark));
+  color:#fff;border-color:transparent;
+  transform:translateY(-6px);box-shadow:var(--hover-shadow);
+}
+
+/* ── Content ── */
+.container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+.tab-content{
+  display:none;
+  background:#fff;border-radius:var(--r);
+  padding:38px;margin:0 16px 24px;
+  box-shadow:var(--card-shadow);
+  border:1px solid rgba(156,137,184,.12);
+}
+.tab-content.active{display:block;animation:fadeUp .4s ease both}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  font-family:'Playfair Display',serif;
+  color:var(--lilac-dark);font-size:clamp(1.5rem,3vw,2rem);
+  margin-bottom:24px;padding-bottom:12px;position:relative;
+}
+h2::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:64px;height:4px;
+  background:linear-gradient(90deg,var(--coral),var(--peach));
+  border-radius:2px;
+}
+h3{color:var(--peach-dark);font-size:1.4rem;margin:24px 0 16px}
+
+/* ── Achievements ── */
+.filter-row{
+  display:flex;flex-wrap:wrap;gap:10px;
+  padding:20px;border-radius:var(--r);
+  margin-bottom:20px;
+}
+.filter-row.cats{background:linear-gradient(135deg,rgba(156,137,184,.07),rgba(244,172,183,.07));border:1px solid rgba(156,137,184,.12)}
+.filter-row.years{background:#fff;box-shadow:var(--card-shadow);border:1px solid rgba(156,137,184,.12)}
+
+.cat-btn,.yr-btn{
+  padding:13px 24px;border-radius:var(--r);cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  border:2px solid transparent;box-shadow:var(--card-shadow);
+}
+.cat-btn{
+  background:#fff;color:var(--lilac);border-color:var(--lilac);
+}
+.cat-btn:nth-child(2){color:var(--peach-dark);border-color:var(--peach)}
+.cat-btn:nth-child(3){color:var(--coral);border-color:var(--coral)}
+.cat-btn.active,.cat-btn:hover{
+  background:linear-gradient(135deg,var(--lilac),var(--lilac-dark));
+  color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:var(--hover-shadow);
+}
+.cat-btn:nth-child(2).active,.cat-btn:nth-child(2):hover{
+  background:linear-gradient(135deg,var(--peach),var(--peach-dark));
+}
+.cat-btn:nth-child(3).active,.cat-btn:nth-child(3):hover{
+  background:linear-gradient(135deg,var(--coral),#ff7c6b);
+}
+
+.yr-btn{
+  background:linear-gradient(135deg,rgba(156,137,184,.1),rgba(244,172,183,.1));
+  color:var(--dark);
+}
+.yr-btn.active,.yr-btn:hover{
+  background:linear-gradient(135deg,var(--peach),var(--peach-dark));
+  color:#fff;transform:translateY(-3px);box-shadow:var(--hover-shadow);
+}
+
+.ach-cat{display:none}
+.ach-cat.active{display:block;animation:fadeUp .35s ease}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:24px;margin:28px 0;
+}
+.ach-item{
+  background:#fff;border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--card-shadow);
+  border:1px solid rgba(156,137,184,.1);
+  cursor:pointer;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.ach-item:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--hover-shadow)}
+.ach-item img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s}
+.ach-item:hover img{transform:scale(1.08)}
+.ach-item p{
+  padding:16px;margin:0;font-weight:700;font-size:.95rem;
+  text-align:center;color:var(--dark);
+  background:linear-gradient(135deg,rgba(156,137,184,.05),rgba(244,172,183,.05));
+  border-top:1px solid rgba(156,137,184,.1);
+  transition:all .3s;
+}
+.ach-item:hover p{background:linear-gradient(135deg,var(--lilac),var(--lilac-dark));color:#fff}
+
+.notice{
+  margin-top:36px;padding:24px 28px;border-radius:var(--r);
+  background:linear-gradient(135deg,rgba(156,137,184,.07),rgba(244,172,183,.07));
+  border-left:5px solid var(--coral);
+  box-shadow:var(--card-shadow);
+  font-size:1.05rem;font-weight:600;
+}
+
+/* ── Gallery ── */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:22px;margin-top:32px;
+}
+.gallery img{
+  width:100%;height:240px;object-fit:cover;
+  border-radius:var(--r);border:3px solid #fff;
+  box-shadow:var(--card-shadow);cursor:pointer;
+  transition:all .45s cubic-bezier(.34,1.56,.64,1);
+}
+.gallery img:hover{transform:scale(1.05);box-shadow:var(--hover-shadow);border-color:var(--lilac)}
+
+/* ── Contacts ── */
+#contacts p{
+  padding:18px 26px;margin-bottom:14px;
+  background:#fff;border-radius:var(--r);
+  box-shadow:var(--card-shadow);
+  border-left:4px solid var(--lilac);
+  font-size:1.05rem;
+  transition:all .3s;
+}
+#contacts p:hover{transform:translateX(8px);border-left-color:var(--coral);box-shadow:var(--hover-shadow)}
+
+/* ── Footer ── */
+footer{
+  background:var(--dark);color:#fff;
+  text-align:center;padding:36px;
+  border-radius:var(--r) var(--r) 0 0;
+  margin:60px 16px 0;
+  position:relative;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:4px;background:linear-gradient(90deg,var(--coral),var(--peach));
+}
+footer p{opacity:.88;font-size:1rem}
+
+/* ── Modal ── */
+.modal{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(90,74,122,.95);
+  align-items:center;justify-content:center;
+  padding:20px;
+  transition:opacity .35s;
+}
+.modal.open{display:flex;animation:fadeModal .35s ease}
+@keyframes fadeModal{from{opacity:0}to{opacity:1}}
+
+.modal img{
+  max-width:min(90vw,1100px);max-height:78vh;
+  border-radius:var(--r);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+  border:2px solid rgba(255,255,255,.15);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  transform:scale(.92);
+}
+.modal.open img{transform:scale(1)}
+
+.modal-cap{
+  color:#fff;margin-top:18px;font-size:1.1rem;font-weight:600;
+  text-align:center;opacity:.9;
+  background:rgba(90,74,122,.7);padding:10px 22px;
+  border-radius:var(--r);backdrop-filter:blur(8px);
+}
+.modal-close{
+  position:absolute;top:24px;right:32px;
+  color:#fff;font-size:42px;cursor:pointer;
+  width:54px;height:54px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(255,255,255,.15);
+  transition:all .3s;user-select:none;z-index:1;
+}
+.modal-close:hover{background:rgba(255,255,255,.28);transform:rotate(90deg);color:var(--coral)}
+
+.modal-nav{
+  position:absolute;top:50%;width:100%;
+  display:flex;justify-content:space-between;
+  transform:translateY(-50%);padding:0 24px;
+}
+.modal-nav span{
+  color:#fff;font-size:44px;cursor:pointer;
+  width:64px;height:64px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(90,74,122,.75);
+  border:2px solid rgba(255,255,255,.2);
+  transition:all .3s;user-select:none;
+}
+.modal-nav span:hover{background:rgba(90,74,122,.95);transform:scale(1.1);color:var(--coral)}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  nav ul{flex-direction:column;gap:8px}
+  nav li{min-width:auto}
+  .tab-content{padding:26px 20px;margin:0 8px 18px}
+  header{margin:0 8px 20px}
+  .avatar{width:170px;height:170px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery img,.ach-item img{height:180px}
+}
+@media(max-width:480px){
+  .cat-btn,.yr-btn{padding:10px 16px;font-size:.9rem}
+  .avatar{width:150px;height:150px}
+  header h1{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="gallery/avatar.webp" alt="Аватарка" class="avatar"/>
+  <h1>Блохотина Виктория Станиславовна</h1>
+  <p>Студентка 3 курса · Амурский педагогический колледж<br/>09.02.07 Информационные системы и программирование</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#about"        class="tab-link active" data-tab="about">О себе</a></li>
+    <li><a href="#college"      class="tab-link"        data-tab="college">О колледже</a></li>
+    <li><a href="#achievements" class="tab-link"        data-tab="achievements">Достижения</a></li>
+    <li><a href="#gallery"      class="tab-link"        data-tab="gallery">Фотогалерея</a></li>
+    <li><a href="#contacts"     class="tab-link"        data-tab="contacts">Контакты</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- О себе -->
+  <section id="about" class="tab-content active">
+    <h2>О себе</h2>
+    <p>Я — Виктория, студентка Амурского педагогического колледжа. Изучаю информационные системы и программирование, увлекаюсь дизайном, волонтёрством и люблю участвовать в различных конкурсах и проектах.</p>
+  </section>
+
+  <!-- О колледже -->
+  <section id="college" class="tab-content">
+    <h2>История колледжа</h2>
+    <p>Амурский педагогический колледж — старейшее учебное заведение среднего профессионального образования на Дальнем Востоке. Его история начинается с 1901 года, когда было открыто Благовещенское женское епархиальное училище. В 1913 году в городе появилась Учительская семинария. Позже учреждения были объединены и реорганизованы, а в 2005 году создан современный колледж.</p>
+    <p style="margin-top:16px">Сегодня колледж обучает более 1500 студентов, предлагает программы по 12 специальностям и оснащён современными мастерскими и лабораториями. Колледж входит в число лучших образовательных учреждений России.</p>
+  </section>
+
+  <!-- Достижения -->
+  <section id="achievements" class="tab-content">
+    <h2>Мои достижения</h2>
+
+    <div class="filter-row cats">
+      <button class="cat-btn active" data-cat="certificates">📄 Сертификаты</button>
+      <button class="cat-btn"       data-cat="diplomas">🏆 Дипломы</button>
+      <button class="cat-btn"       data-cat="merits">🎖️ Грамоты</button>
+    </div>
+
+    <div class="filter-row years">
+      <button class="yr-btn active" data-yr="all">✨ Все курсы</button>
+      <button class="yr-btn" data-yr="1">1️⃣ 1 курс</button>
+      <button class="yr-btn" data-yr="2">2️⃣ 2 курс</button>
+      <button class="yr-btn" data-yr="3">3️⃣ 3 курс</button>
+      <button class="yr-btn" data-yr="4">4️⃣ 4 курс</button>
+    </div>
+
+    <!-- Сертификаты -->
+    <div class="ach-cat active" data-cat="certificates">
+      <h3>Сертификаты</h3>
+      <div class="grid">
+        <div class="ach-item" data-yr="1"><img src="awards/ser1.jpg"   alt="Кибербезопасность"/><p>Кибербезопасность</p></div>
+        <div class="ach-item" data-yr="1"><img src="awards/ser2.jpeg"  alt="Движение первых"/><p>Движение первых</p></div>
+        <div class="ach-item" data-yr="1"><img src="awards/ser6.jpeg"  alt="Химический диктант"/><p>Химический диктант</p></div>
+        <div class="ach-item" data-yr="1"><img src="awards/ser7.jpeg"  alt="Компьютерная грамотность"/><p>Компьютерная грамотность</p></div>
+        <div class="ach-item" data-yr="2"><img src="awards/cou2.jpg"   alt="Онлайн курс"/><p>Онлайн курс</p></div>
+        <div class="ach-item" data-yr="2"><img src="awards/cou3.jpg"   alt="Онлайн курс"/><p>Онлайн курс</p></div>
+        <div class="ach-item" data-yr="2"><img src="awards/cou8.jpg"   alt="Курс Пайтон"/><p>Курс Пайтон</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/ser10.webp" alt="Военно-патриотический диктант"/><p>Военно-патриотический</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/ser11.jpg"  alt="Код будущего"/><p>Код будущего</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/S1.jpg"  alt="Код будущего"/><p>Код будущего</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/S2.jpg"  alt="Платформа инновационных соревнований"/><p>Платформа инновационных соревнований</p></div>
+       <div class="ach-item" data-yr="3"><img src="awards/S3.webp"  alt="Цифровой диктант"/><p>Цифровой диктант</p></div>
+       <div class="ach-item" data-yr="3"><img src="awards/S4.jpg"  alt="Кузбасс на орбите"/><p>Кузбасс на орбите</p></div>
+       <div class="ach-item" data-yr="3"><img src="awards/S5.jpg"  alt="Диктант здоовья"/><p>Диктант здоровья</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/S6.webp"  alt="Уроки второй мировой"/><p>Уроки второй мировой</p></div>
+      </div>
+    </div>
+
+    <!-- Дипломы -->
+    <div class="ach-cat" data-cat="diplomas">
+      <h3>Дипломы</h3>
+      <div class="grid">
+        <div class="ach-item" data-yr="1"><img src="awards/ser3.jpg"  alt="Победитель конкурса"/><p>Победитель конкурса</p></div>
+        <div class="ach-item" data-yr="1"><img src="awards/ser5.jpeg" alt="Интернет - не во вред"/><p>Интернет - не во вред</p></div>
+        <div class="ach-item" data-yr="2"><img src="awards/cou6.jpg"  alt="За участие"/><p>За участие</p></div>
+        <div class="ach-item" data-yr="3"><img src="awards/D1.webp"  alt="Диктант победы"/><p>Диктант победы</p></div>
+      </div>
+    </div>
+
+    <!-- Грамоты -->
+    <div class="ach-cat" data-cat="merits">
+      <h3>Грамоты</h3>
+      <div class="grid">
+        <div class="ach-item" data-yr="1"><img src="awards/ser0.jpeg" alt="Смотр строя и песни"/><p>Смотр строя и песни</p></div>
+        <div class="ach-item" data-yr="1"><img src="awards/ser4.jpeg" alt="Интернет не во вред"/><p>Интернет не во вред</p></div>
+        <div class="ach-item" data-yr="2"><img src="awards/cou7.jpg"  alt="Игры народов мира"/><p>Игры народов мира</p></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>4 курс:</strong> Следите за обновлениями — всё самое интересное ещё впереди!
+    </div>
+  </section>
+
+  <!-- Фотогалерея -->
+  <section id="gallery" class="tab-content">
+    <h2>Фотогалерея</h2>
+    <div class="gallery">
+      <img src="gallery/photo1.jpg" alt="Фото 1"/>
+      <img src="gallery/photo2.jpg" alt="Фото 2"/>
+      <img src="gallery/photo3.jpg" alt="Фото 3"/>
+      <img src="gallery/photo4.jpg" alt="Фото 4"/>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="tab-content">
+    <h2>Контактная информация</h2>
+    <p>📍 Адрес колледжа: г. Благовещенск, ул. Зейская, 62</p>
+    <p>✉️ Email: vixzzitvi@gmail.com</p>
+    <p>📞 Телефон: +7 (914) 607-14-79</p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Блохотина Виктория.</p>
+</footer>
+
+<!-- Модальное окно -->
+<div class="modal" id="modal">
+  <span class="modal-close" id="mClose">&times;</span>
+  <div class="modal-nav">
+    <span id="mPrev">&#10094;</span>
+    <span id="mNext">&#10095;</span>
+  </div>
+  <img id="mImg" src="" alt=""/>
+  <div class="modal-cap" id="mCap"></div>
+</div>
+
+<script>
+(function(){
+  // ── Tabs ──
+  const links = document.querySelectorAll('.tab-link');
+  const sections = document.querySelectorAll('.tab-content');
+
+  function showTab(id){
+    sections.forEach(s=>{ s.classList.remove('active'); s.style.display='none'; });
+    links.forEach(l=>l.classList.remove('active'));
+    const sec = document.getElementById(id);
+    const lnk = document.querySelector(`.tab-link[data-tab="${id}"]`);
+    if(sec){ sec.style.display='block'; sec.classList.add('active'); }
+    if(lnk) lnk.classList.add('active');
+    history.replaceState(null,'','#'+id);
+  }
+
+  // Init: hide all except first
+  sections.forEach((s,i)=>{ s.style.display = i===0?'block':'none'; });
+
+  links.forEach(l=>l.addEventListener('click',e=>{
+    e.preventDefault();
+    showTab(l.dataset.tab);
+  }));
+
+  // Hash on load
+  const hash = location.hash.slice(1);
+  if(hash && document.getElementById(hash)) showTab(hash);
+
+  // ── Achievements filters ──
+  const catBtns = document.querySelectorAll('.cat-btn');
+  const yrBtns  = document.querySelectorAll('.yr-btn');
+  const achCats = document.querySelectorAll('.ach-cat');
+
+  function applyYearFilter(){
+    const yr = document.querySelector('.yr-btn.active').dataset.yr;
+    const activeCat = document.querySelector('.ach-cat.active');
+    if(!activeCat) return;
+    activeCat.querySelectorAll('.ach-item').forEach(item=>{
+      item.style.display = (yr==='all'||item.dataset.yr===yr) ? '' : 'none';
+    });
+  }
+
+  catBtns.forEach(btn=>btn.addEventListener('click',()=>{
+    catBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    achCats.forEach(c=>{
+      c.classList.toggle('active', c.dataset.cat===btn.dataset.cat);
+    });
+    applyYearFilter();
+  }));
+
+  yrBtns.forEach(btn=>btn.addEventListener('click',()=>{
+    yrBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyYearFilter();
+  }));
+
+  // ── Modal ──
+  const modal  = document.getElementById('modal');
+  const mImg   = document.getElementById('mImg');
+  const mCap   = document.getElementById('mCap');
+  const mClose = document.getElementById('mClose');
+  const mPrev  = document.getElementById('mPrev');
+  const mNext  = document.getElementById('mNext');
+
+  let photos = [], idx = 0;
+
+  function openModal(imgs, i){
+    photos = imgs; idx = i;
+    mImg.src = photos[idx].src;
+    mCap.textContent = photos[idx].alt;
+    modal.classList.add('open');
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    setTimeout(()=>{ if(!modal.classList.contains('open')) modal.style.display='none'; },350);
+    modal.style.display='flex'; // keep flex for animation
+  }
+  function navigate(dir){
+    idx = (idx+dir+photos.length)%photos.length;
+    mImg.src = photos[idx].src;
+    mCap.textContent = photos[idx].alt;
+  }
+
+  // Attach to all images
+  document.querySelectorAll('img.photo, .gallery img, .ach-item img').forEach(img=>{
+    img.addEventListener('click',()=>{
+      // Collect sibling images in same container
+      const cont = img.closest('.grid,.gallery,.ach-cat');
+      const siblings = cont ? Array.from(cont.querySelectorAll('img')) : [img];
+      modal.style.display='flex';
+      openModal(siblings, siblings.indexOf(img));
+    });
+  });
+
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+  mPrev.addEventListener('click', e=>{ e.stopPropagation(); navigate(-1); });
+  mNext.addEventListener('click', e=>{ e.stopPropagation(); navigate(1); });
+  document.addEventListener('keydown', e=>{
+    if(!modal.classList.contains('open')) return;
+    if(e.key==='Escape')     closeModal();
+    if(e.key==='ArrowRight') navigate(1);
+    if(e.key==='ArrowLeft')  navigate(-1);
+  });
+})();
+</script>
+</body>
+</html>
